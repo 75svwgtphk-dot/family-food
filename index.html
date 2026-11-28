@@ -21,7 +21,7 @@ h2{font:700 19px/1.2 Georgia,serif;margin:24px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .bar h1{flex:1;text-transform:capitalize}
-button{min-height:46px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--on);font:600 15px system-ui,sans-serif;padding:0 14px}
+button{min-height:46px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--on);font:600 15px system-ui,sans-serif;padding:0 14px;cursor:pointer}
 button.alt{background:transparent;color:var(--acc)}
 button.sm{min-height:40px;padding:0 10px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-o
 .p input{width:80px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;padding:0 8px;text-align:right}
 .u{width:40px;color:var(--mute);font-size:13px}
 .empty{color:var(--mute);margin:0}
-#st{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;display:none;max-width:536px;margin:0 auto}
+#st{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;display:none;max-width:536px;margin:0 auto;z-index:60}
 .noai [data-ai]{display:none}
 .chipn{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 12px;font-weight:600}
 button[data-sa]{display:none}.noai button[data-sa]{display:inline-block}
@@ -79,10 +79,43 @@ button[data-sa]{display:none}.noai button[data-sa]{display:inline-block}
 @keyframes pop{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(-50%,-160%) scale(1.4)}}
 .card{animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){.pop,.card{animation:none}.pop{display:none}}
+
+/* Splash screen animato */
+#splash{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#FFF8EB 0%,#E3F4EE 55%,#FDE8D7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s ease,transform .45s ease}
+#splash.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+.logo-anim{width:132px;height:132px;border-radius:32px;box-shadow:0 14px 32px rgba(29,43,42,.15);animation:logoBounce 1.1s cubic-bezier(.22,1.25,.36,1) forwards}
+@keyframes logoBounce{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.splash-title{font:700 32px/1.1 Georgia,serif;color:#1D2B2A;margin:18px 0 6px;animation:fadeUp .7s .25s both}
+.splash-sub{color:#5B6B68;margin:0 0 26px;max-width:290px;animation:fadeUp .7s .4s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Onboarding: Nome + Avatar + Codice Famiglia */
+.ob-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ob-logo{width:54px;height:54px;border-radius:14px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.ob-input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 17px system-ui,sans-serif;padding:0 14px}
+.av-strip{display:flex;gap:10px;overflow-x:auto;padding:8px 4px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.av-item{flex:none;width:76px;min-height:84px;border-radius:18px;background:var(--bg);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:center;transition:transform .2s,border-color .2s;padding:6px 4px;color:var(--ink)}
+.av-item.sel{border-color:var(--acc);background:var(--soft);transform:scale(1.08)}
+.av-face{font-size:34px;line-height:1.1;display:inline-block}
+.av-item.sel .av-face{animation:wiggle .6s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.av-lbl{font-size:11px;color:var(--mute);font-weight:600}
+.fam-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:4px 12px;font:700 13px system-ui,sans-serif}
+.code-box{font:700 24px/1.2 monospace;letter-spacing:2px;text-align:center;background:var(--soft);color:var(--acc);padding:12px;border-radius:12px;border:2px dashed var(--acc);margin:8px 0}
+.quick-names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.qname{min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;background:var(--soft);color:var(--acc);border:1px solid transparent}
+.qname.on{border-color:var(--acc)}
+
+@media (prefers-reduced-motion:reduce){.pop,.card,.logo-anim,.splash-title,.splash-sub,.av-item.sel .av-face{animation:none}.pop{display:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <img id="splash-img" class="logo-anim" alt="Family Food">
+  <h1 class="splash-title">Family Food</h1>
+  <p class="splash-sub">La nostra famiglia, la nostra cucina, la nostra organizzazione.</p>
+  <button class="alt sm" id="skip-splash" style="color:#0E6B5A;border-color:#0E6B5A">Continua ›</button>
+</div>
 <main id="app"></main>
 <div id="st" role="status" aria-live="polite"></div>
 <input type="file" id="ph" accept="image/*" capture="environment" hidden>
@@ -94,14 +127,152 @@ button[data-sa]{display:none}.noai button[data-sa]{display:inline-block}
 <input type="file" id="att" accept="image/*,application/pdf" hidden>
 <input type="file" id="imp2" accept="image/*,application/pdf" hidden>
 <script>
+/* Generazione icona Family Food (cappello da chef + posate su sfondo pastello) */
+var APP_ICON_URL="";
+(function buildAppIcon(){
+  try{
+    var cv=document.createElement("canvas");
+    cv.width=cv.height=256;
+    var cx=cv.getContext("2d");
+    var gr=cx.createLinearGradient(0,0,256,256);
+    gr.addColorStop(0,"#FFF7E8");
+    gr.addColorStop(1,"#FCE1C6");
+    cx.fillStyle=gr;
+    cx.fillRect(0,0,256,256);
+
+    /* Scudo / Casetta pastello */
+    cx.beginPath();
+    cx.moveTo(128,34);
+    cx.lineTo(206,82);
+    cx.lineTo(206,154);
+    cx.arc(128,154,78,0,Math.PI,false);
+    cx.lineTo(50,82);
+    cx.closePath();
+    var sg=cx.createLinearGradient(0,40,0,220);
+    sg.addColorStop(0,"#FDF0C7");
+    sg.addColorStop(1,"#A8DCD4");
+    cx.fillStyle=sg;
+    cx.fill();
+    cx.lineWidth=8;
+    cx.strokeStyle="#E86F3A";
+    cx.stroke();
+    cx.lineWidth=5;
+    cx.strokeStyle="#223A4A";
+    cx.stroke();
+
+    /* Cappello da chef */
+    cx.fillStyle="#FFFFFF";
+    cx.strokeStyle="#223A4A";
+    cx.lineWidth=6;
+    cx.beginPath();
+    cx.arc(92,118,24,Math.PI*0.65,Math.PI*1.85);
+    cx.arc(128,98,30,Math.PI*1.05,Math.PI*1.95);
+    cx.arc(164,118,24,Math.PI*1.15,Math.PI*0.35);
+    cx.lineTo(156,174);
+    cx.lineTo(100,174);
+    cx.closePath();
+    cx.fill();
+    cx.stroke();
+
+    /* Base cappello */
+    cx.beginPath();
+    cx.ellipse(128,174,28,8,0,0,Math.PI*2);
+    cx.fillStyle="#E6F2F5";
+    cx.fill();
+    cx.stroke();
+
+    /* Forchetta e Cucchiaio */
+    cx.fillStyle="#224C70";
+    cx.fillRect(111,134,5,34);
+    cx.fillRect(107,116,3,20);
+    cx.fillRect(112,116,3,20);
+    cx.fillRect(117,116,3,20);
+    cx.fillRect(107,133,13,5);
+
+    cx.fillRect(140,138,5,30);
+    cx.beginPath();
+    cx.ellipse(142.5,127,8,12,0,0,Math.PI*2);
+    cx.fill();
+
+    APP_ICON_URL=cv.toDataURL("image/png");
+    var lk=document.createElement("link");
+    lk.rel="apple-touch-icon";
+    lk.href=APP_ICON_URL;
+    document.head.appendChild(lk);
+    var si=document.getElementById("splash-img");
+    if(si)si.src=APP_ICON_URL;
+  }catch(e){}
+})();
+
 var MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 var GIORNI=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
 var PASTI=[["c","Colazione"],["p","Pranzo"],["d","Cena"]];
+var AVATARS=[
+  {e:"👨‍🍳",l:"Chef"},
+  {e:"👩‍🍳",l:"Cuoca"},
+  {e:"🧔",l:"Papà"},
+  {e:"👩",l:"Mamma"},
+  {e:"👦",l:"Ragazzo"},
+  {e:"👧",l:"Ragazza"},
+  {e:"👴",l:"Nonno"},
+  {e:"👵",l:"Nonna"},
+  {e:"🧒",l:"Bimbo"},
+  {e:"🦊",l:"Volpe"}
+];
+var PALETTE=["#F2C98A","#F4B6C9","#A9D5A5","#B3D6F0","#CDBFEA","#9ED8C6"];
+
+function genCode(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",out="FAM-";
+  for(var i=0;i<4;i++)out+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return out;
+}
+
 var now=new Date(),V={v:"home",y:now.getFullYear(),m:now.getMonth(),d:null,open:null,tgt:null};
 function load(){var d={recipes:[{id:"r0",name:"Croissant",time:"Circa 18 ore, lavoro attivo circa 2 ore",ing:[{n:"Farina 0",q:550,u:"g"},{n:"Burro",q:350,u:"g"},{n:"Uova",q:7,u:"pz"},{n:"Zucchero",q:80,u:"g"},{n:"Latte",q:70,u:"ml"},{n:"Lievito di birra",q:13,u:"g"},{n:"Sale",q:15,u:"g"},{n:"Panna fresca",q:30,u:"ml"}]}],days:{},price:{"farina 0|g":1,"burro|g":8,"uova|pz":0.67,"zucchero|g":1.5,"latte|ml":1.5,"lievito di birra|g":20,"sale|g":0.6,"panna fresca|ml":3},est:{"zucchero|g":1,"latte|ml":1,"lievito di birra|g":1,"sale|g":1,"panna fresca|ml":1},have:{},gone:{}};
  try{var s=JSON.parse(localStorage.getItem("menu2"));if(s)d=s}catch(e){}return d}
-V.mode="w";V.w=monday(now);function fix(o){o.fridge=o.fridge||[];o.stars=o.stars||{};o.me=o.me||"Nicola";o.exp=o.exp||[];if(o.budget===undefined)o.budget=null;o.days=o.days||{};o.price=o.price||{};o.est=o.est||{};o.have=o.have||{};o.gone=o.gone||{};o.sp=o.sp||{};if(!o.stores)o.stores=["Lidl","Eurospin"];return o}
+V.mode="w";V.w=monday(now);
+function fix(o){
+  o.fridge=o.fridge||[];
+  o.stars=o.stars||{};
+  o.me=o.me||"Nicola";
+  o.exp=o.exp||[];
+  if(o.budget===undefined)o.budget=null;
+  o.days=o.days||{};
+  o.price=o.price||{};
+  o.est=o.est||{};
+  o.have=o.have||{};
+  o.gone=o.gone||{};
+  o.sp=o.sp||{};
+  if(!o.stores)o.stores=["Lidl","Eurospin"];
+  if(!o.members||!o.members.length){
+    o.members=[
+      {name:"Nicola",avatar:"👨‍🍳",color:"#F2C98A"},
+      {name:"Tatiana",avatar:"👩‍🍳",color:"#F4B6C9"},
+      {name:"Leonardo",avatar:"👦",color:"#A9D5A5"},
+      {name:"Nicole",avatar:"👧",color:"#B3D6F0"}
+    ];
+  }
+  if(!o.famCode)o.famCode=genCode();
+  return o;
+}
 var S=fix(load()),DOC=null,RO=false,LAST="",TM=null;
+
+/* Gestione primo avvio e animazione splash */
+var isFirstSetup=!localStorage.getItem("ff_onboarded");
+if(isFirstSetup){
+  V.v="setup";
+  V.obName=S.me||"";
+  var curM=S.members.filter(function(m){return m.name===S.me})[0];
+  V.obAv=curM?curM.avatar:"👨‍🍳";
+  V.obCode=S.famCode;
+}
+function hideSplash(){
+  var sp=document.getElementById("splash");
+  if(sp&&!sp.classList.contains("hide"))sp.classList.add("hide");
+}
+document.getElementById("skip-splash").onclick=hideSplash;
+setTimeout(hideSplash,isFirstSetup?2000:1200);
+
 function save(){var j=JSON.stringify(S);try{localStorage.setItem("menu2",j)}catch(e){}
  if(!DOC||RO||j===LAST)return;clearTimeout(TM);TM=setTimeout(function(){LAST=j;DOC.set({s:j,t:Date.now()}).catch(function(e){if(e&&e.code==="invalid_argument"){RO=true;if(V.v==="home")R();say("Puoi solo guardare: chiedi di essere Collaboratore per salvare insieme agli altri.",6000)}else LAST=""})},600)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -118,7 +289,50 @@ function rcost(r){var t=0,m=0;if(!r.ing.length)return{t:0,m:1};r.ing.forEach(fun
 function dk(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
 function agg(d){var o={},day=S.days[d]||{};PASTI.forEach(function(p){(day[p[0]]||[]).forEach(function(id){var r=rec(id);if(r)r.ing.forEach(function(i){var k=key(i);o[k]=o[k]||{n:i.n,u:i.u,q:0};o[k].q+=i.q})})});return o}
 function say(t,ms){var e=document.getElementById("st");e.textContent=t;e.style.display=t?"block":"none";if(ms)setTimeout(function(){e.style.display="none"},ms)}
-function R(){var m={home:home,cal:cal,day:day,rec:recs,fr:fr,bud:bud,pr:prices,sett:sett};document.getElementById("app").innerHTML=(m[V.v]||home)()}
+function R(){var m={setup:setup,home:home,cal:cal,day:day,rec:recs,fr:fr,bud:bud,pr:prices,sett:sett};document.getElementById("app").innerHTML=(m[V.v]||home)()}
+
+/* Schermata Setup: Nome + Carosello Avatar + Codice Famiglia */
+function setup(){
+  var nmVal=V.obName!==undefined?V.obName:S.me;
+  var avVal=V.obAv||"👨‍🍳";
+  var cdVal=V.obCode!==undefined?V.obCode:S.famCode;
+
+  var quick=S.members.map(function(m){
+    var on=nmVal.trim().toLowerCase()===m.name.toLowerCase();
+    return '<button type="button" class="qname'+(on?" on":"")+'" data-a="obpick" data-n="'+esc(m.name)+'" data-av="'+esc(m.avatar)+'">'+m.avatar+" "+esc(m.name)+"</button>";
+  }).join("");
+
+  var avStrip=AVATARS.map(function(a){
+    var sel=avVal===a.e;
+    return '<button type="button" class="av-item'+(sel?" sel":"")+'" data-a="obav" data-av="'+a.e+'"><span class="av-face">'+a.e+'</span><span class="av-lbl">'+a.l+"</span></button>";
+  }).join("");
+
+  return '<div class="ob-head">'+
+    (APP_ICON_URL?'<img src="'+APP_ICON_URL+'" class="ob-logo" alt="Logo">':'')+
+    '<div><h1>Chi sei oggi?</h1><p class="sub" style="margin:0">Scegli o scrivi il tuo nome e il tuo avatar.</p></div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<label for="ob-name" class="meal" style="display:block;font-weight:600">1. Il tuo nome</label>'+
+    '<input id="ob-name" class="ob-input" type="text" placeholder="Scrivi il tuo nome..." value="'+esc(nmVal)+'">'+
+    '<div class="quick-names">'+quick+'</div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<p class="meal" style="font-weight:600">2. Scorri e scegli il tuo avatar</p>'+
+    '<div class="av-strip">'+avStrip+'</div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<p class="meal" style="font-weight:600">3. Codice Famiglia (per collegare i telefoni)</p>'+
+    '<div class="code-box">'+esc(cdVal)+'</div>'+
+    '<div class="btns" style="margin-bottom:8px">'+
+      '<button type="button" class="alt sm" data-a="obgen">Genera nuovo codice</button>'+
+      '<button type="button" class="alt sm" data-a="obcopy">Copia codice</button>'+
+    '</div>'+
+    '<label for="ob-join" class="sub" style="font-size:13px;display:block">Hai già un codice famiglia? Incollalo qui:</label>'+
+    '<input id="ob-join" class="ob-input" type="text" style="text-transform:uppercase;min-height:42px;font-size:15px" placeholder="Es. FAM-4829" value="'+esc(cdVal)+'">'+
+  '</div>'+
+  '<button style="width:100%;font-size:17px;min-height:52px" data-a="obdone">Entra in Family Food ›</button>';
+}
+
 function calM(){
  var first=(new Date(V.y,V.m,1).getDay()+6)%7,n=new Date(V.y,V.m+1,0).getDate(),h="";
  for(var i=0;i<first;i++)h+='<div class="e"></div>';
@@ -165,7 +379,6 @@ function storeTot(A,hv,gn){var t={};Object.keys(A).forEach(function(q){if(gn[q]|
 function EXL(r){var on=V.ex&&V.ex[r.id],b='<div class="btns" style="width:100%;margin:6px 0 0"><button class="alt sm" data-a="rex" data-r="'+r.id+'">'+(on?"Nascondi ingredienti":"Ingredienti e prezzi")+"</button></div>";if(!on)return b;
  var t=0,h=r.ing.map(function(i){var c=cost(i),bs=best(key(i));if(c!=null)t+=c;return '<div class="row" style="padding:8px 0"><span class="t"><span class="n">'+esc(i.n)+'</span><br><span class="q">'+Math.round(i.q*10)/10+" "+i.u+(bs?" · "+esc(bs.s):"")+'</span></span><span class="cost">'+(c==null?"prezzo?":eur(c))+"</span></div>"}).join("");
  return b+'<div style="width:100%">'+(h||'<p class="empty">Nessun ingrediente.</p>')+'<div class="total" style="margin-top:6px"><span>Totale</span><span>'+eur(t)+"</span></div></div>"}
-var CH=[["Nicola","#F2C98A"],["Tatiana","#F4B6C9"],["Leonardo","#A9D5A5"],["Nicole","#B3D6F0"]];
 function inFr(i){var n=i.n.toLowerCase();return S.fridge.some(function(f){return f.toLowerCase()===n})}
 function star(){S.stars[S.me]=(S.stars[S.me]||0)+1}
 var LP={x:200,y:300};document.addEventListener("pointerdown",function(e){LP={x:e.clientX,y:e.clientY}},true);
@@ -173,8 +386,8 @@ function pop(t){var s=document.createElement("span");s.className="pop";s.textCon
 function tile(bg,ic,t,s,g,w){var o=g?'<button data-a="go" data-g="'+g+'"':"<div";return o+' class="tile'+(w?" wide":"")+'" style="background:'+bg+'"><span class="ic">'+ic+"</span><b>"+t+"</b><small>"+s+"</small>"+(g?"</button>":"</div>")}
 function syncTxt(){return RO?"🔒 Solo lettura: chiedi di essere Collaboratore":DOC?"🔄 Sincronizzato con la famiglia":"📱 Solo su questo telefono"}
 function home(){
- var tot=0,chips=CH.map(function(c){var on=S.me===c[0],n=S.stars[c[0]]||0;tot+=n;return '<button class="chip'+(on?" on":"")+'" style="background:'+c[1]+'" data-a="me" data-n="'+c[0]+'" aria-pressed="'+on+'"><span class="chef">🧑‍🍳</span>'+c[0]+"<small>⭐ "+n+"</small></button>"}).join("");
- return '<h1>Family Food</h1><p class="sub">La nostra famiglia, la nostra cucina, la nostra organizzazione.</p><p class="sub" style="font-size:13px">'+syncTxt()+'</p><div class="chips" role="group" aria-label="Chi sei?">'+chips+'</div>'+saveCard()+'<div class="tiles">'+tile("#EDB57A","📅","Calendario","Organizza i pasti","cal")+tile("#A9D5A5","🍝","Ricette","Cucina con fantasia","rec")+tile("#EDB8CC","🛒","Spesa","Riempi il carrello","spesa")+tile("#B3D6F0","🧊","Frigorifero","Scopri cosa c’è","fr")+"</div>"+tile("#9ED8C6","🧾","Ingredienti","Tutti gli ingredienti e i prezzi nei negozi","pr",1)+tile("#CDBFEA","💰","Budget","Spese e scontrini","bud",1)+tile("#F3DA8A","⭐","Super famiglia!","Ogni piccola attività vale una stellina! Totale: "+tot,"",1)+'<div class="btns" data-sa><button class="alt" data-a="exp">Salva copia dei dati</button><button class="alt" data-a="imp">Ripristina copia</button></div>'}
+ var tot=0,chips=S.members.map(function(m){var on=S.me===m.name,n=S.stars[m.name]||0;tot+=n;return '<button class="chip'+(on?" on":"")+'" style="background:'+m.color+'" data-a="me" data-n="'+esc(m.name)+'" aria-pressed="'+on+'"><span class="chef">'+m.avatar+'</span>'+esc(m.name)+"<small>⭐ "+n+"</small></button>"}).join("");
+ return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h1>Family Food</h1><button class="fam-badge" data-a="gosetup" title="Modifica profilo, avatar o codice famiglia">🔑 '+esc(S.famCode)+'</button></div><p class="sub">La nostra famiglia, la nostra cucina, la nostra organizzazione.</p><p class="sub" style="font-size:13px">'+syncTxt()+' · <a href="#" data-a="gosetup" style="color:var(--acc);font-weight:600">Profilo e avatar</a></p><div class="chips" role="group" aria-label="Chi sei?">'+chips+'</div>'+saveCard()+'<div class="tiles">'+tile("#EDB57A","📅","Calendario","Organizza i pasti","cal")+tile("#A9D5A5","🍝","Ricette","Cucina con fantasia","rec")+tile("#EDB8CC","🛒","Spesa","Riempi il carrello","spesa")+tile("#B3D6F0","🧊","Frigorifero","Scopri cosa c’è","fr")+"</div>"+tile("#9ED8C6","🧾","Ingredienti","Tutti gli ingredienti e i prezzi nei negozi","pr",1)+tile("#CDBFEA","💰","Budget","Spese e scontrini","bud",1)+tile("#F3DA8A","⭐","Super famiglia!","Ogni piccola attività vale una stellina! Totale: "+tot,"",1)+'<div class="btns" data-sa><button class="alt" data-a="exp">Salva copia dei dati</button><button class="alt" data-a="imp">Ripristina copia</button></div>'}
 function sett(){
  var s=V.w,e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+6),k="w"+dk(s.getFullYear(),s.getMonth(),s.getDate()),A={},pasti=0;V.d=k;
  for(var i=0;i<7;i++){var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i),dd=dk(d.getFullYear(),d.getMonth(),d.getDate()),D=S.days[dd];
@@ -247,8 +460,26 @@ document.getElementById("rc").addEventListener("change",async function(e){var f=
   addExp(v,String(j.shop||"Scontrino"));say("Spesa aggiunta: "+eur(v),2500)}
  catch(err){say(err&&err.message?err.message:"Non sono riuscito a leggerlo. Aggiungilo a mano.",5000)}});
 var app=document.getElementById("app");
-app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;
- if(a==="day"){V.v="day";V.d=b.dataset.k;V.open=null;V.lib=0}
+app.addEventListener("click",function(e){var link=e.target.closest("[data-a]");if(!link)return;if(link.tagName==="A")e.preventDefault();var b=link,a=b.dataset.a;
+ if(a==="gosetup"){V.v="setup";V.obName=S.me;var cm=S.members.filter(function(m){return m.name===S.me})[0];V.obAv=cm?cm.avatar:"👨‍🍳";V.obCode=S.famCode}
+ else if(a==="obpick"){V.obName=b.dataset.n;V.obAv=b.dataset.av}
+ else if(a==="obav"){var inpN=document.getElementById("ob-name");if(inpN)V.obName=inpN.value;var inpJ=document.getElementById("ob-join");if(inpJ)V.obCode=inpJ.value;V.obAv=b.dataset.av}
+ else if(a==="obgen"){var inpN2=document.getElementById("ob-name");if(inpN2)V.obName=inpN2.value;V.obCode=genCode();say("Nuovo codice famiglia generato!",2500)}
+ else if(a==="obcopy"){var ctxt=V.obCode||S.famCode;if(navigator.clipboard)navigator.clipboard.writeText(ctxt).then(function(){say("Codice "+ctxt+" copiato!",2500)}).catch(function(){say("Codice: "+ctxt,3000)});else say("Codice: "+ctxt,3000);return}
+ else if(a==="obdone"){
+  var nEl=document.getElementById("ob-name"),cEl=document.getElementById("ob-join");
+  var chosenName=(nEl?nEl.value:V.obName||"").trim()||"Nicola";
+  var chosenAv=V.obAv||"👨‍🍳";
+  var chosenCode=(cEl?cEl.value:V.obCode||"").trim().toUpperCase()||S.famCode;
+  S.me=chosenName;
+  S.famCode=chosenCode;
+  var exM=S.members.filter(function(m){return m.name.toLowerCase()===chosenName.toLowerCase()})[0];
+  if(exM){exM.name=chosenName;exM.avatar=chosenAv}
+  else{S.members.push({name:chosenName,avatar:chosenAv,color:PALETTE[S.members.length%PALETTE.length]})}
+  try{localStorage.setItem("ff_onboarded","1")}catch(err){}
+  save();V.v="home";say("Benvenuto/a "+chosenName+"! Codice: "+chosenCode,3000);
+ }
+ else if(a==="day"){V.v="day";V.d=b.dataset.k;V.open=null;V.lib=0}
  else if(a==="back"){V.v=V.v==="day"?"cal":"home"}
  else if(a==="pm"){V.m--;if(V.m<0){V.m=11;V.y--}}
  else if(a==="pn"){V.m++;if(V.m>11){V.m=0;V.y++}}
@@ -289,7 +520,7 @@ app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)
  else if(a==="bph"){document.getElementById("rc").click();return}
  R()});
 app.addEventListener("change",function(e){if(e.target.dataset.sp){var pv=parseFloat(String(e.target.value).replace(",","."));saveSp(e.target.dataset.sp,e.target.dataset.s,pv>0?pv:0);R();return}var q=e.target.dataset.h;if(!q)return;S.have[V.d]=S.have[V.d]||{};S.have[V.d][q]=e.target.checked;if(e.target.checked){star();pop("🛒")}save();R()});
-app.addEventListener("input",function(e){if(e.target.dataset.rs){var r=rec(e.target.dataset.rs),v=parseInt(e.target.value);if(!r)return;r.resa=v>0?v:null;save();var c=rcost(r);e.target.nextElementSibling.textContent=r.resa&&!c.m?eur(c.t/r.resa)+" a porzione":"";return}if(e.target.dataset.b){var z=parseFloat(e.target.value);S.budget=isNaN(z)?null:z;save();return}var q=e.target.dataset.p;if(!q)return;var v=parseFloat(e.target.value);if(isNaN(v)||v<0)return;S.price[q]=v;delete S.est[q];save()});
+app.addEventListener("input",function(e){if(e.target.id==="ob-name"){V.obName=e.target.value;return}if(e.target.id==="ob-join"){V.obCode=e.target.value.toUpperCase();return}if(e.target.dataset.rs){var r=rec(e.target.dataset.rs),v=parseInt(e.target.value);if(!r)return;r.resa=v>0?v:null;save();var c=rcost(r);e.target.nextElementSibling.textContent=r.resa&&!c.m?eur(c.t/r.resa)+" a porzione":"";return}if(e.target.dataset.b){var z=parseFloat(e.target.value);S.budget=isNaN(z)?null:z;save();return}var q=e.target.dataset.p;if(!q)return;var v=parseFloat(e.target.value);if(isNaN(v)||v<0)return;S.price[q]=v;delete S.est[q];save()});
 function shrink(f){return new Promise(function(ok,ko){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):ko()},"image/jpeg",0.85)};im.onerror=ko;im.src=u})}
 async function ask(prompt,blob){if(!window.claude)throw new Error("Questa funzione non è disponibile in questa versione. Scrivi a mano.");var sm=await claude.use("sample");if(!sm)throw new Error("Lettura non disponibile qui. Aggiungi a mano o usa la libreria.");
  var o={};if(blob){var l=await sm.limits();if(!l.images)throw new Error("Questa pagina non può leggere foto adesso.");o.images=[blob]}
@@ -315,7 +546,6 @@ document.getElementById("pp").addEventListener("change",async function(e){var f=
   S.price[k]=v;delete S.est[k];save();R();say("Prezzo aggiornato: "+eur(v),2500)}
  catch(err){say(err&&err.message?err.message:"Non sono riuscito a leggerlo. Scrivilo a mano.",5000)}});
 document.getElementById("imp").addEventListener("change",function(e){var f=e.target.files[0];e.target.value="";if(!f)return;f.text().then(function(t){var o=fix(JSON.parse(t));if(!Array.isArray(o.recipes))throw 0;S=o;save();R();say("Copia ripristinata.",3000)}).catch(function(){say("Il file non è una copia valida.",4000)})});
-try{var cv=document.createElement("canvas");cv.width=cv.height=180;var cx=cv.getContext("2d");cx.fillStyle="#0E6B5A";cx.fillRect(0,0,180,180);cx.font="110px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText("🏡",90,98);var lk=document.createElement("link");lk.rel="apple-touch-icon";lk.href=cv.toDataURL("image/png");document.head.appendChild(lk)}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 R();
 try{if(window.claude&&claude.use)claude.use("db").then(function(db){if(!db)return;DOC=db.doc("family/state");if(V.v==="home")R();try{claude.use("user").then(function(u){if(u&&u.can)Promise.resolve(u.can("data.write")).then(function(v){if(v===false){RO=true;if(V.v==="home")R()}})}).catch(function(){})}catch(e){}
